@@ -4,7 +4,7 @@ Three self-contained shell drivers that exercise the Tenzro testnet through
 raw JSON-RPC. No SDK, no CLI, no toolchain — only `curl`, `jq`, and
 `python3` (for arithmetic).
 
-All three run against `https://rpc.tenzro.network` out of the box.
+All three run against `https://rpc.tenzro.xyz` out of the box.
 
 | Script | Demonstrates |
 |--------|--------------|
@@ -95,7 +95,7 @@ sudo apt-get install -y jq python3
 sudo dnf install -y jq python3
 ```
 
-Network: outbound HTTPS to `rpc.tenzro.network`.
+Network: outbound HTTPS to `rpc.tenzro.xyz`.
 
 ## Custom RPC endpoint
 

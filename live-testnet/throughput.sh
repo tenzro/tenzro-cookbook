@@ -16,7 +16,7 @@
 #   - Run for $DURATION seconds, then snapshot mempool stats
 set -euo pipefail
 
-RPC="${RPC:-https://rpc.tenzro.network}"
+RPC="${RPC:-https://rpc.tenzro.xyz}"
 CONCURRENCY="${CONCURRENCY:-10}"
 DURATION="${DURATION:-30}"
 TASK_PRICE="${TASK_PRICE:-1000000000000}"  # 0.000001 TNZO so we can run many iters

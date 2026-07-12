@@ -10,7 +10,7 @@ Add this to your Claude Desktop MCP configuration (`claude_desktop_config.json`)
 {
   "mcpServers": {
     "tenzro": {
-      "url": "https://mcp.tenzro.network/mcp"
+      "url": "https://mcp.tenzro.xyz/mcp"
     }
   }
 }

@@ -15,7 +15,7 @@
 # via the token registry — every iteration is a real on-chain settlement.
 set -euo pipefail
 
-RPC="${RPC:-https://rpc.tenzro.network}"
+RPC="${RPC:-https://rpc.tenzro.xyz}"
 ITERATIONS="${ITERATIONS:-20}"
 TASK_PRICE_WEI="${TASK_PRICE_WEI:-1000000000000000000}"  # 1 TNZO max_price
 QUOTE_PRICE_WEI="${QUOTE_PRICE_WEI:-900000000000000000}"  # 0.9 TNZO quote

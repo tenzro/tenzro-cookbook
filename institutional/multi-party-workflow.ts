@@ -10,7 +10,7 @@ import { TenzroClient, type WorkflowPayload } from "tenzro-sdk";
 
 async function main() {
   const client = new TenzroClient({
-    endpoint: "https://rpc.tenzro.network",
+    endpoint: "https://rpc.tenzro.xyz",
   });
 
   // 1) Declare a workflow with two ordered steps.

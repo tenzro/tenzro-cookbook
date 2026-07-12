@@ -14,7 +14,7 @@ npm install tenzro-sdk
 cargo add tenzro-sdk
 ```
 
-All TypeScript examples connect to the public testnet at `https://rpc.tenzro.network`.
+All TypeScript examples connect to the public testnet at `https://rpc.tenzro.xyz`.
 
 ## Table of Contents
 
@@ -112,10 +112,10 @@ rustc getting-started/rust-quickstart.rs -o quickstart && ./quickstart
 
 | Service | URL |
 |---------|-----|
-| JSON-RPC | `https://rpc.tenzro.network` |
-| Web API | `https://api.tenzro.network` |
-| Faucet | `https://api.tenzro.network/faucet` |
-| MCP Server | `https://mcp.tenzro.network/mcp` |
+| JSON-RPC | `https://rpc.tenzro.xyz` |
+| Web API | `https://api.tenzro.xyz` |
+| Faucet | `https://api.tenzro.xyz/faucet` |
+| MCP Server | `https://mcp.tenzro.xyz/mcp` |
 
 Request testnet TNZO: 100 TNZO per request, 24h cooldown.
 

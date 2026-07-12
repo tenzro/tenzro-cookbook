@@ -9,7 +9,7 @@
  * runtime, picks based on price + reputation, and pays per use.
  *
  * Run:
- *   TENZRO_RPC_URL=https://rpc.tenzro.network \
+ *   TENZRO_RPC_URL=https://rpc.tenzro.xyz \
  *   TENZRO_API_KEY=tnz_... \
  *   PAYER_WALLET=0x... \
  *   npx tsx agents/autonomous-resource-agent.ts
@@ -23,7 +23,7 @@ import {
 } from '@tenzro/sdk';
 
 async function main() {
-  const rpcUrl = process.env.TENZRO_RPC_URL ?? 'https://rpc.tenzro.network';
+  const rpcUrl = process.env.TENZRO_RPC_URL ?? 'https://rpc.tenzro.xyz';
   const apiKey = process.env.TENZRO_API_KEY;
   const payerWallet = process.env.PAYER_WALLET;
 

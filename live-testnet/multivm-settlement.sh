@@ -21,7 +21,7 @@
 #   6. Probe tenzro_submitDamlCommand → confirm Canton API path is reachable
 set -euo pipefail
 
-RPC="${RPC:-https://rpc.tenzro.network}"
+RPC="${RPC:-https://rpc.tenzro.xyz}"
 TRANSFER_AMOUNT_WEI="${TRANSFER_AMOUNT_WEI:-1000000000000000000}"  # 1 TNZO
 
 call() {
