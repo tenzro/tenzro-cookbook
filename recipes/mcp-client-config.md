@@ -17,6 +17,6 @@ The client must support Streamable HTTP and MCP revision 2026-07-28. Read tools 
 
 ## What was verified
 
-The JSON is parsed as valid JSON by this repository's CI. The entry itself is copied from the tutorial and was not tested against a client here.
+The JSON parses (`scripts/check_recipes.py`). On 7 Dec 2026 the endpoint answered `server/discover` and an unauthenticated `get_node_status` call with HTTP 200 (see the previous recipe); a particular MCP client was not driven here.
 
 Source: [Connect an MCP client](https://www.tenzro.com/tutorials/connect-an-mcp-client), step 2.
