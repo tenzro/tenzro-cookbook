@@ -1,48 +1,22 @@
-# Creating a did:tenzro identity (walkthrough, not runnable here)
+# Creating a did:tenzro identity (walkthrough)
 
-[Resolving](https://github.com/tenzro/tenzro-sdk-rust/blob/main/examples/did_resolve.rs) a `did:tenzro`
-identity is a plain read and is tested in this programme (Rust and TypeScript examples, both run
-against a live node). Creating one is not: a real creation needs proof that the caller holds a
-hardware key (a passkey, a TPM, or a Secure Enclave), and nothing in this environment can honestly
-produce that proof. This recipe describes the real flow with exact RPC names and source citations,
-instead of shipping code nobody ran.
+Creating an identity needs proof that the caller holds a key, so this recipe describes the flow and shows the one call that runs without a key: resolving a DID.
 
-## The flow, as the node implements it
+## The flow
 
-1. **`tenzro_createCustodyChallenge`** (`crates/tenzro-node/src/passkey_rpc.rs`) issues a challenge for
-   an `enroll_passkey` operation, bound to the caller's P-256 public key and credential id.
-2. The caller signs that challenge with its hardware key, producing a `CompositeSignature`
-   (`sdk/tenzro-ts-sdk/packages/core/src/passkey-rpc.ts`): a classical P-256 leg — either a real
-   WebAuthn assertion (`{form: "web_authn", authenticator_data, client_data_json, signature}`) from a
-   browser ceremony, or a raw hardware signature (`{form: "raw", signature}`) from a TPM/Secure
-   Enclave — plus, where the hardware has one, an ML-DSA-65 (post-quantum) signature over the same
-   challenge.
-3. **`tenzro_enrollPasskey`** verifies that signature and the proof of possession, and returns the
-   derived account address.
-4. **`tenzro_registerIdentity`** (wrapped as `registerHuman`/`registerMachine` in the SDKs,
-   `sdk/tenzro-ts-sdk/packages/core/src/identity.ts`) writes the `did:tenzro` document.
+1. Make the account key. An account is an ML-DSA-65 key (1952-byte public key); machine identities and validator or identity roots also carry an SLH-DSA-SHAKE-192s key (48-byte public key). The account address derives from the ML-DSA-65 key; see the signing section of any [SDK](https://github.com/tenzro).
+2. Sign the registration statement with the key. A human identity registers with the public half of a passkey or an ML-DSA-65 key; a machine identity names its controller DID and carries the machine's hardware-rooted key.
+3. Call **`tenzro_registerIdentity`** (`identity_type` of `human`, `machine` or `autonomous`, with `public_key`, `slh_dsa_public_key` where the identity has one, and `proof`). Machine identities use **`tenzro_registerMachineIdentity`** with `controller_did`, `capabilities` and the machine's keys. The node refuses a registration without a valid owner proof.
+4. Resolve the result with **`tenzro_resolveDidDocument`**.
 
-## Why this repo doesn't ship a tested example
+The method text is in [did-method-tenzro.md](https://github.com/tenzro/tenzro-network/blob/main/docs/did-method-tenzro.md) and the parameters of each call are in [RPC.md](https://github.com/tenzro/tenzro-network/blob/main/docs/RPC.md).
 
-- A real WebAuthn ceremony (step 2's `web_authn` form) needs a browser and a real or
-  CDP-virtual authenticator; building and verifying that harness correctly is real engineering work
-  that was not attempted here rather than rushed.
-- A real TPM/Secure Enclave ceremony (step 2's `raw` form) needs real hardware this environment
-  doesn't have.
-- The node's own test suite proves the flow works without either: `crates/tenzro-node/tests/auth_integration.rs`'s
-  `SigningIdentity::register` uses `tenzro_crypto::testing::TestHybridSigner`, a software hybrid
-  signer, to write a human identity straight into the node's registry via `register_human_via_binder` —
-  but that's an internal test helper that bypasses the public custody-challenge RPCs on purpose (its own
-  doc comment explains why: production keeps the signing key inside the node, which defeats a test
-  that has to *prove* ownership). It demonstrates the identity-registry side works, not the public
-  create path a real SDK caller uses.
+```bash
+curl -s -X POST https://rpc.tenzro.xyz -H 'content-type: application/json'   -d '{"jsonrpc":"2.0","id":1,"method":"tenzro_registerIdentity","params":{}}'
+```
 
-## The honest next step
+## What was verified
 
-Someone with time to build it right: a small test harness using `TestHybridSigner` (or an equivalent
-software hybrid signer) to produce a valid `raw`-form `CompositeSignature` and exercise
-`tenzro_createCustodyChallenge` → `tenzro_enrollPasskey` → `tenzro_registerIdentity` end to end against
-a real node, labeled clearly as a software test signer (the same pattern `crates/tenzro-node/examples/test_passkey.rs`
-already uses for a different flow: gated behind an explicit opt-in env var, refuses outside a private
-test network, never a secret). That is real, scoped work — not attempted tonight to avoid shipping a
-signature construction nobody checked against the node's actual verifier.
+Run on 7 Dec 2026 against `https://rpc.tenzro.xyz`: the call above answers JSON-RPC error -32602 (`public_key is required`), which confirms the method and its parameter rule; `tenzro_resolveDidDocument` answers with a typed error for a DID that is not registered. A full registration needs a signing key and is not run here. `tenzro_enrollPasskey` is not served by 0.2.4.
+
+Source: [docs/did-method-tenzro.md](https://github.com/tenzro/tenzro-network/blob/main/docs/did-method-tenzro.md).

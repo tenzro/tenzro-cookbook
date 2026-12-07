@@ -1,6 +1,6 @@
 # TypeScript: read the chain id and a balance
 
-Connect `tenzro-sdk` to a Tenzro endpoint and read the chain id and an account balance. The SDK never signs with a software key, so this recipe is read-only.
+Connect `tenzro-sdk` to the Tenzro network and read the chain id and an account balance.
 
 ```bash
 npm install tenzro-sdk
@@ -9,15 +9,14 @@ npm install tenzro-sdk
 ```typescript
 import pkg from "tenzro-sdk";
 const { TenzroClient } = pkg;
-const preview = new TenzroClient({ endpoint: "https://rpc.tenzro.com", chainId: 13380 });
-const local = new TenzroClient({ endpoint: "http://127.0.0.1:8545", chainId: 1337 });
-console.log(await local.getChainId(), await local.getBalance("0x<32-byte account address>"));
+const client = new TenzroClient({ endpoint: "https://rpc.tenzro.xyz", chainId: 13380 });
+console.log(await client.getChainId(), await client.getBalance("0x" + "00".repeat(32)));
 ```
 
-Replace `0x<32-byte account address>` with a real address. The preview network is chain id 13380 (`https://rpc.tenzro.com`); a local chain from `tenzro dev` is chain id 1337 (`http://127.0.0.1:8545`).
+Replace the zero address with your own: an account address is `0x` plus 64 hex characters (the 20-byte account address padded with zeros). The network is chain id 13380 (`0x3444`); a local chain from `tenzro dev` is chain id 1337 at `http://127.0.0.1:8545`. To start from any node and let the client find the staked RPC operators, use `connectToNetwork({ seeds: ["https://rpc.tenzro.xyz"], chainId: 13380 })`.
 
 ## What was verified
 
-Written against `tenzro-sdk` 0.7.0 from npm. With that version installed, the import resolves and `TenzroClient` exposes `getChainId` and `getBalance`. The calls were not executed against a live endpoint when this recipe was written.
+Run on 7 Dec 2026 against `https://rpc.tenzro.xyz`: with `tenzro-sdk` 0.7.0 from npm, and with the 0.9.0 source of [tenzro-sdk-typescript](https://github.com/tenzro/tenzro-sdk-typescript) built from a clean clone, the snippet printed `13380 0n`. `connectToNetwork` also connected and reported chain id 13380.
 
-Source: [docs/GUIDE.md, section 0 (Quickstart)](https://github.com/tenzro/tenzro-network/blob/main/docs/GUIDE.md), and the [TypeScript SDK quickstart](https://www.tenzro.com/tutorials/sdk-quickstart-typescript).
+Source: [tenzro-sdk-typescript README](https://github.com/tenzro/tenzro-sdk-typescript#readme).

@@ -1,23 +1,25 @@
-# Python: read the chain id and a balance (install from source)
+# Python: read the chain id and a balance
 
-The Python SDK is not yet published to PyPI. Install it from the public tenzro-network repository until it ships.
+Install the Python SDK from its repository and read from the Tenzro network.
 
 ```bash
-git clone https://github.com/tenzro/tenzro-network
-pip install ./tenzro-network/sdk/tenzro-py
+pip install git+https://github.com/tenzro/tenzro-sdk-python
 ```
 
 ```python
 from tenzro import NetworkRpcClient, RpcClient
-preview = NetworkRpcClient.connect()
-local = RpcClient("http://127.0.0.1:8545")
-print(int(local.eth_chain_id(), 16), local.get_balance(["0x<32-byte account address>"]))
+
+with NetworkRpcClient.connect() as node:       # finds the staked RPC operators on chain
+    print(node.get_finalized_block(), node.get_balance(["0x" + "00" * 32]))
+
+with RpcClient("https://rpc.tenzro.xyz") as node:   # or one endpoint
+    print(int(node.eth_chain_id(), 16), node.get_balance(["0x" + "00" * 32]))
 ```
 
-Replace the placeholder with a real 32-byte address. `NetworkRpcClient.connect()` finds the staked RPC operators on chain; `RpcClient` takes one endpoint.
+Replace the zero address with a real 32-byte address. `NetworkRpcClient` takes the staked operators from the chain; `RpcClient` takes one endpoint. Python 3.10 or newer.
 
 ## What was verified
 
-`pip install` from `sdk/tenzro-py` at `main` succeeds, and `from tenzro import NetworkRpcClient, RpcClient` works; `RpcClient` has `eth_chain_id` and `get_balance`, and `NetworkRpcClient` has `connect`. The calls were not executed against a live endpoint when this recipe was written.
+Installed from the repository into a clean virtual environment and run on 7 Dec 2026 against the live network: the first block printed `0x22a 0x0`, the second `13380 0x0`.
 
-Source: [docs/GUIDE.md, section 0 (Quickstart)](https://github.com/tenzro/tenzro-network/blob/main/docs/GUIDE.md).
+Source: [tenzro-sdk-python README](https://github.com/tenzro/tenzro-sdk-python#readme).

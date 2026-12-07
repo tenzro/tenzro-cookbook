@@ -18,6 +18,6 @@ The reply lists the revision the server serves. Any other revision, and any `ini
 
 ## What was verified
 
-The command is copied verbatim from the tutorial below. It was not run when this recipe was written (the host did not resolve from the build machine), so no sample output is shown. Treat the tutorial as the authority.
+Run on 7 Dec 2026 against `https://mcp.tenzro.com/mcp`: the call returned HTTP 200 with `supportedVersions: ["2026-07-28"]`, the server's tool list in `instructions`, and `tools` and `resources` capabilities. A read tool, `get_node_status`, answered a `tools/call` without authentication.
 
 Source: [Connect an MCP client](https://www.tenzro.com/tutorials/connect-an-mcp-client), step 1.
