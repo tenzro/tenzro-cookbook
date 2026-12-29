@@ -12,7 +12,7 @@ from tenzro import NetworkRpcClient, RpcClient
 with NetworkRpcClient.connect() as node:       # finds the staked RPC operators on chain
     print(node.get_finalized_block(), node.get_balance(["0x" + "00" * 32]))
 
-with RpcClient("https://rpc.tenzro.xyz") as node:   # or one endpoint
+with RpcClient("https://rpc.tenzro.com") as node:   # or one endpoint
     print(int(node.eth_chain_id(), 16), node.get_balance(["0x" + "00" * 32]))
 ```
 
@@ -20,6 +20,6 @@ Replace the zero address with a real 32-byte address. `NetworkRpcClient` takes t
 
 ## What was verified
 
-Installed from the repository into a clean virtual environment and run on 7 Dec 2026 against the live network: the first block printed `0x22a 0x0`, the second `13380 0x0`.
+Run on 29 Dec 2026 with the 1.0.1 source in a clean virtual environment: the second block printed `13380 0x0` against `https://rpc.tenzro.com`. The first block (`NetworkRpcClient.connect`) was not run live here; the SDK's own tests cover it.
 
 Source: [tenzro-sdk-python README](https://github.com/tenzro/tenzro-sdk-python#readme).

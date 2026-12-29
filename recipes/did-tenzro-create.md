@@ -12,11 +12,11 @@ Creating an identity needs proof that the caller holds a key, so this recipe des
 The method text is in [did-method-tenzro.md](https://github.com/tenzro/tenzro-network/blob/main/docs/did-method-tenzro.md) and the parameters of each call are in [RPC.md](https://github.com/tenzro/tenzro-network/blob/main/docs/RPC.md).
 
 ```bash
-curl -s -X POST https://rpc.tenzro.xyz -H 'content-type: application/json'   -d '{"jsonrpc":"2.0","id":1,"method":"tenzro_registerIdentity","params":{}}'
+curl -s -X POST https://rpc.tenzro.com -H 'content-type: application/json'   -d '{"jsonrpc":"2.0","id":1,"method":"tenzro_registerIdentity","params":{}}'
 ```
 
 ## What was verified
 
-Run on 7 Dec 2026 against `https://rpc.tenzro.xyz`: the call above answers JSON-RPC error -32602 (`public_key is required`), which confirms the method and its parameter rule; `tenzro_resolveDidDocument` answers with a typed error for a DID that is not registered. A full registration needs a signing key and is not run here. `tenzro_enrollPasskey` is not served by 0.2.4.
+Run on 29 Dec 2026 against `https://rpc.tenzro.com` (node 1.0.1): the call above answers JSON-RPC error -32602 (`public_key is required: register with the public half of your passkey (human) or your TPM / Secure Enclave key (machine)`), which confirms the method and its parameter rule; `tenzro_resolveDidDocument` answers error -32000 (`identity not found`) for a DID that is not registered. A full registration needs a signing key and is not run here.
 
 Source: [docs/did-method-tenzro.md](https://github.com/tenzro/tenzro-network/blob/main/docs/did-method-tenzro.md).

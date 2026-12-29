@@ -17,7 +17,7 @@ import (
 )
 
 func main() {
-	c := tenzro.NewClient("https://rpc.tenzro.xyz", tenzro.DefaultChainID)
+	c := tenzro.NewClient("https://rpc.tenzro.com", tenzro.DefaultChainID)
 	ctx := context.Background()
 	id, _ := c.GetChainId(ctx)
 	bal, _ := c.GetBalance(ctx, "0x0000000000000000000000000000000000000001")
@@ -27,6 +27,6 @@ func main() {
 
 ## What was verified
 
-Run on 7 Dec 2026 against `https://rpc.tenzro.xyz` from the SDK source: the SDK's live tests and `go run ./examples/basic` print chain id 13380, the balance and the node state.
+Run on 29 Dec 2026 from the current SDK source: the snippet printed `13380 0` against `https://rpc.tenzro.com`, and the SDK's tests pass.
 
 Source: [tenzro-sdk-go README](https://github.com/tenzro/tenzro-sdk-go#readme).
